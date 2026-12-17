@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEO-TECH // Mi Carrito</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Canvas 3D de Fondo en Movimiento Constante -->
+    <canvas id="fondo3dCanvas"></canvas>
+
+    <!-- Orbes de luz tenue -->
+    <div class="light-orb orb-1"></div>
+    <div class="light-orb orb-2"></div>
+    <div class="light-orb orb-3"></div>
+
+    <!-- MENÚ SUSPENDIDO SUPERIOR -->
+    <header class="navbar-futuristic">
+        <div class="logo-container" onclick="window.location.href='index.html'" style="cursor:pointer;">
+            <div class="logo-icon"><i class="fa-solid fa-atom"></i></div>
+            <div class="logo-text">NEO<span>TECH</span></div>
+        </div>
+        <nav class="nav-links">
+            <a href="index.html"><i class="fa-solid fa-house"></i> Inicio</a>
+            <a href="productos.html"><i class="fa-solid fa-microchip"></i> Productos</a>
+            <a href="carrito.html" class="cart-link active">
+                <i class="fa-solid fa-cart-shopping"></i> Carrito
+                <span id="contadorCarrito" class="badge-count">0</span>
+            </a>
+            <a href="contacto.html"><i class="fa-solid fa-paper-plane"></i> Contacto</a>
+        </nav>
+    </header>
+
+    <!-- MENÚ LATERAL IZQUIERDO VERTICAL CON CATEGORÍAS PERMANENTES HACIA ABAJO -->
+    <aside class="sidebar-left" aria-label="Navegación rápida lateral">
+        <a href="index.html" class="side-item" title="Inicio">
+            <i class="fa-solid fa-house"></i>
+            <span>Inicio</span>
+        </a>
+
+        <div class="side-cat-permanent" aria-label="Categorías permanentes">
+            <a href="productos.html#categorias-section" class="side-item side-cat-header" title="Categorías">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>Categorías</span>
+            </a>
+            <div class="side-cat-list">
+                <a href="productos.html?cat=computadoras" title="Computadoras">
+                    <i class="fa-solid fa-laptop"></i>
+                    <span>PCs</span>
+                </a>
+                <a href="productos.html?cat=celulares" title="Celulares">
+                    <i class="fa-solid fa-mobile"></i>
+                    <span>Celulares</span>
+                </a>
+                <a href="productos.html?cat=audio" title="Audio">
+                    <i class="fa-solid fa-headphones"></i>
+                    <span>Audio</span>
+                </a>
+                <a href="productos.html?cat=accesorios" title="Accesorios">
+                    <i class="fa-solid fa-plug"></i>
+                    <span>Accesorios</span>
+                </a>
+                <a href="productos.html?cat=gaming" title="Gaming">
+                    <i class="fa-solid fa-gamepad"></i>
+                    <span>Gaming</span>
+                </a>
+            </div>
+        </div>
+
+        <a href="productos.html" class="side-item" title="Catálogo">
+            <i class="fa-solid fa-microchip"></i>
+            <span>Catálogo</span>
+        </a>
+        <a href="carrito.html" class="side-item active" title="Mi Carrito">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span>Carrito (<b id="contadorCarritoSide">0</b>)</span>
+        </a>
+        <a href="contacto.html" class="side-item" title="Finalizar Compra">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span>Compra</span>
+        </a>
+    </aside>
+
+    <section class="contenedor">
+        <div class="page-title-box">
+            <h1>Panel de <span class="gradient-text">Mi Carrito</span></h1>
+            <p>Gestiona los ítems seleccionados antes de proceder a la confirmación de la orden.</p>
+        </div>
+
+        <div class="cart-layout">
+            <!-- Lista de items -->
+            <div id="carritoContenido" class="cart-items-wrapper"></div>
+
+            <!-- Resumen de compra -->
+            <div class="resumen-card">
+                <h3><i class="fa-solid fa-receipt"></i> Resumen de Compra</h3>
+                <hr class="divider">
+                <div class="summary-line">
+                    <span>Moneda:</span>
+                    <strong>Balboas (B/.)</strong>
+                </div>
+                <div class="summary-line">
+                    <span>Subtotal:</span>
+                    <strong id="subtotal">B/. 0.00</strong>
+                </div>
+                <div class="summary-line">
+                    <span>ITBMS (7%):</span>
+                    <strong id="impuestos">B/. 0.00</strong>
+                </div>
+                <hr class="divider">
+                <div class="summary-line total-line">
+                    <span>Total a Pagar:</span>
+                    <span id="totalPagar" class="total-price">B/. 0.00</span>
+                </div>
+
+                <div class="resumen-actions">
+                    <button onclick="irAContacto()" class="btn-futuristic primary block-btn">
+                        <i class="fa-solid fa-credit-card"></i> Continuar Compra
+                    </button>
+                    <button onclick="vaciarCarrito()" class="btn-danger block-btn">
+                        <i class="fa-solid fa-trash-can"></i> Vaciar Carrito
+                    </button>
+                    <a href="productos.html" class="btn-secondary-link">
+                        <i class="fa-solid fa-arrow-left"></i> Seguir comprando
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer-futuristic">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="logo-text">NEO<span>TECH</span></div>
+                <p>Líderes en innovación tecnológica y comercio electrónico inteligente.</p>
+            </div>
+            <div class="footer-copy">
+                <p>&copy; 2026 NEO-TECH Virtual Store. Universidad de Panamá - Proyecto Académico.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/funciones.js"></script>
+</body>
+</html>

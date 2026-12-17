@@ -1,0 +1,1 @@
+Directorio reservado para imágenes del proyecto. Se utilizan iconos dinámicos FontAwesome de alta definición para una estética futurista ultra rápida y limpia.

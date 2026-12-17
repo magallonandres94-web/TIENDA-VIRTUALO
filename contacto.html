@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEO-TECH // Finalizar Orden y Contacto</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Canvas 3D de Fondo en Movimiento Constante -->
+    <canvas id="fondo3dCanvas"></canvas>
+
+    <!-- Orbes de luz tenue -->
+    <div class="light-orb orb-1"></div>
+    <div class="light-orb orb-2"></div>
+    <div class="light-orb orb-3"></div>
+
+    <!-- MENÚ SUSPENDIDO SUPERIOR -->
+    <header class="navbar-futuristic">
+        <div class="logo-container" onclick="window.location.href='index.html'" style="cursor:pointer;">
+            <div class="logo-icon"><i class="fa-solid fa-atom"></i></div>
+            <div class="logo-text">NEO<span>TECH</span></div>
+        </div>
+        <nav class="nav-links">
+            <a href="index.html"><i class="fa-solid fa-house"></i> Inicio</a>
+            <a href="productos.html"><i class="fa-solid fa-microchip"></i> Productos</a>
+            <a href="carrito.html" class="cart-link">
+                <i class="fa-solid fa-cart-shopping"></i> Carrito
+                <span id="contadorCarrito" class="badge-count">0</span>
+            </a>
+            <a href="contacto.html" class="active"><i class="fa-solid fa-paper-plane"></i> Contacto</a>
+        </nav>
+    </header>
+
+    <!-- MENÚ LATERAL IZQUIERDO VERTICAL CON CATEGORÍAS PERMANENTES HACIA ABAJO -->
+    <aside class="sidebar-left" aria-label="Navegación rápida lateral">
+        <a href="index.html" class="side-item" title="Inicio">
+            <i class="fa-solid fa-house"></i>
+            <span>Inicio</span>
+        </a>
+
+        <div class="side-cat-permanent" aria-label="Categorías permanentes">
+            <a href="productos.html#categorias-section" class="side-item side-cat-header" title="Categorías">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>Categorías</span>
+            </a>
+            <div class="side-cat-list">
+                <a href="productos.html?cat=computadoras" title="Computadoras">
+                    <i class="fa-solid fa-laptop"></i>
+                    <span>PCs</span>
+                </a>
+                <a href="productos.html?cat=celulares" title="Celulares">
+                    <i class="fa-solid fa-mobile"></i>
+                    <span>Celulares</span>
+                </a>
+                <a href="productos.html?cat=audio" title="Audio">
+                    <i class="fa-solid fa-headphones"></i>
+                    <span>Audio</span>
+                </a>
+                <a href="productos.html?cat=accesorios" title="Accesorios">
+                    <i class="fa-solid fa-plug"></i>
+                    <span>Accesorios</span>
+                </a>
+                <a href="productos.html?cat=gaming" title="Gaming">
+                    <i class="fa-solid fa-gamepad"></i>
+                    <span>Gaming</span>
+                </a>
+            </div>
+        </div>
+
+        <a href="productos.html" class="side-item" title="Catálogo">
+            <i class="fa-solid fa-microchip"></i>
+            <span>Catálogo</span>
+        </a>
+        <a href="carrito.html" class="side-item" title="Mi Carrito">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span>Carrito (<b id="contadorCarritoSide">0</b>)</span>
+        </a>
+        <a href="contacto.html" class="side-item active" title="Finalizar Compra">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span>Compra</span>
+        </a>
+    </aside>
+
+    <section class="contenedor">
+        <div class="page-title-box">
+            <h1>Finalizar <span class="gradient-text">Compra y Contacto</span></h1>
+            <p>Completa tus datos de envío para procesar tu pedido o envíanos un mensaje directo.</p>
+        </div>
+
+        <div class="checkout-grid">
+            <form id="formularioCompra" onsubmit="procesarCompra(event)" class="futuristic-form">
+                <div class="form-header">
+                    <i class="fa-solid fa-user-check"></i>
+                    <h3>Información de Facturación y Envío</h3>
+                </div>
+
+                <div class="form-group">
+                    <label for="nombre"><i class="fa-solid fa-user"></i> Nombre Completo</label>
+                    <input type="text" id="nombre" required placeholder="Ej. Andrés Magallón">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="correo"><i class="fa-solid fa-envelope"></i> Correo Electrónico</label>
+                        <input type="email" id="correo" required placeholder="nombre@correo.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="telefono"><i class="fa-solid fa-phone"></i> Teléfono / WhatsApp</label>
+                        <input type="tel" id="telefono" required placeholder="+507 6000-0000">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="direccion"><i class="fa-solid fa-location-dot"></i> Dirección de Entrega</label>
+                    <input type="text" id="direccion" required placeholder="Provincia, distrito, calle, casa/apartamento">
+                </div>
+
+                <div class="form-group">
+                    <label for="metodoPago"><i class="fa-solid fa-wallet"></i> Método de Pago</label>
+                    <select id="metodoPago">
+                        <option value="Yappy / Transferencia">Yappy / Transferencia Bancaria</option>
+                        <option value="Tarjeta de Crédito / Débito">Tarjeta de Crédito / Débito</option>
+                        <option value="Pago Contra Entrega">Pago Contra Entrega</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="mensaje"><i class="fa-solid fa-comment-dots"></i> Notas o Consulta Adicional</label>
+                    <textarea id="mensaje" rows="3" placeholder="Instrucciones de entrega o comentarios..."></textarea>
+                </div>
+
+                <button type="submit" class="btn-futuristic primary submit-btn">
+                    <i class="fa-solid fa-check-circle"></i> Confirmar Orden
+                </button>
+            </form>
+
+            <div id="confirmacionCompra">
+                <div class="checkout-placeholder">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <h3>Resumen de Orden</h3>
+                    <p>Revisa los montos de tu carrito o completa el formulario para generar tu comprobante.</p>
+                    <div id="resumenCheckoutLateral" class="checkout-desglose"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer-futuristic">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="logo-text">NEO<span>TECH</span></div>
+                <p>Líderes en innovación tecnológica y comercio electrónico inteligente.</p>
+            </div>
+            <div class="footer-copy">
+                <p>&copy; 2026 NEO-TECH Virtual Store. Universidad de Panamá - Proyecto Académico.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/funciones.js"></script>
+</body>
+</html>

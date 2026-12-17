@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEO-TECH // Next-Gen Virtual Store</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Canvas 3D de Fondo en Movimiento Constante -->
+    <canvas id="fondo3dCanvas"></canvas>
+
+    <!-- Orbes de luz tenue -->
+    <div class="light-orb orb-1"></div>
+    <div class="light-orb orb-2"></div>
+    <div class="light-orb orb-3"></div>
+
+    <!-- MENÚ SUSPENDIDO SUPERIOR -->
+    <header class="navbar-futuristic">
+        <div class="logo-container" onclick="window.location.href='index.html'" style="cursor:pointer;">
+            <div class="logo-icon"><i class="fa-solid fa-atom"></i></div>
+            <div class="logo-text">NEO<span>TECH</span></div>
+        </div>
+        <nav class="nav-links">
+            <a href="index.html" class="active"><i class="fa-solid fa-house"></i> Inicio</a>
+            <a href="productos.html"><i class="fa-solid fa-microchip"></i> Productos</a>
+            <a href="#promociones-section"><i class="fa-solid fa-tags"></i> Promociones</a>
+            <a href="carrito.html" class="cart-link">
+                <i class="fa-solid fa-cart-shopping"></i> Carrito
+                <span id="contadorCarrito" class="badge-count">0</span>
+            </a>
+            <a href="contacto.html"><i class="fa-solid fa-paper-plane"></i> Contacto</a>
+            <button type="button" class="nav-admin-btn" onclick="abrirModalAdmin()">
+                <i class="fa-solid fa-user-shield"></i> Administración
+            </button>
+        </nav>
+    </header>
+
+    <!-- MENÚ LATERAL IZQUIERDO VERTICAL CON CATEGORÍAS PERMANENTES HACIA ABAJO -->
+    <aside class="sidebar-left" aria-label="Navegación rápida lateral">
+        <a href="index.html" class="side-item active" title="Inicio">
+            <i class="fa-solid fa-house"></i>
+            <span>Inicio</span>
+        </a>
+
+        <!-- Bloque permanente de Categorías justo al lado/debajo de Inicio -->
+        <div class="side-cat-permanent" aria-label="Categorías permanentes">
+            <a href="#categorias-section" class="side-item side-cat-header" title="Categorías">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>Categorías</span>
+            </a>
+            <div class="side-cat-list">
+                <a href="productos.html?cat=computadoras" onclick="irACategoriaMenu('computadoras', event)" title="Computadoras">
+                    <i class="fa-solid fa-laptop"></i>
+                    <span>Computadoras</span>
+                </a>
+                <a href="productos.html?cat=celulares" onclick="irACategoriaMenu('celulares', event)" title="Celulares">
+                    <i class="fa-solid fa-mobile"></i>
+                    <span>Celulares</span>
+                </a>
+                <a href="productos.html?cat=audio" onclick="irACategoriaMenu('audio', event)" title="Audio">
+                    <i class="fa-solid fa-headphones"></i>
+                    <span>Audio</span>
+                </a>
+                <a href="productos.html?cat=accesorios" onclick="irACategoriaMenu('accesorios', event)" title="Accesorios">
+                    <i class="fa-solid fa-plug"></i>
+                    <span>Accesorios</span>
+                </a>
+                <a href="productos.html?cat=gaming" onclick="irACategoriaMenu('gaming', event)" title="Gaming">
+                    <i class="fa-solid fa-gamepad"></i>
+                    <span>Gaming</span>
+                </a>
+            </div>
+        </div>
+
+        <a href="productos.html" class="side-item" title="Catálogo">
+            <i class="fa-solid fa-microchip"></i>
+            <span>Catálogo</span>
+        </a>
+        <a href="carrito.html" class="side-item" title="Mi Carrito">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span>Carrito (<b id="contadorCarritoSide">0</b>)</span>
+        </a>
+        <a href="contacto.html" class="side-item" title="Finalizar Compra">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span>Compra</span>
+        </a>
+        <button type="button" class="side-item side-admin" onclick="abrirModalAdmin()" title="Administración">
+            <i class="fa-solid fa-user-shield"></i>
+            <span>Admin</span>
+        </button>
+    </aside>
+
+    <!-- BARRA DE BÚSQUEDA RÁPIDA EN INICIO -->
+    <section class="contenedor" style="margin-bottom: 10px;">
+        <form class="buscador-wrapper" onsubmit="buscarDesdeInicio(event)" style="margin-bottom: 0;">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" id="buscadorInicio" placeholder="Buscar laptops, celulares, audífonos, accesorios o gaming...">
+        </form>
+    </section>
+
+    <section class="hero-futuristic">
+        <div class="hero-content">
+            <span class="hero-tag"><i class="fa-solid fa-bolt"></i> ECOSISTEMA DIGITAL 2026</span>
+            <h1 class="hero-title">EXPERIMENTA LA <span class="gradient-text">TECNOLOGÍA</span> DEL MAÑANA</h1>
+            <p class="hero-description">Descubre gadgets de vanguardia, hardware cuántico y periféricos de alto rendimiento diseñados para potenciar tu productividad y experiencia digital.</p>
+            <div class="hero-actions">
+                <a href="productos.html" class="btn-futuristic primary"><i class="fa-solid fa-rocket"></i> Explorar Catálogo</a>
+                <a href="#promociones-section" class="btn-futuristic secondary"><i class="fa-solid fa-tags"></i> Ver Promociones</a>
+            </div>
+        </div>
+
+        <!-- Cubo 3D interactivo -->
+        <div class="hero-visual">
+            <div class="cube-container">
+                <div class="cube3d">
+                    <div class="cube-face front"><i class="fa-solid fa-microchip"></i></div>
+                    <div class="cube-face back"><i class="fa-solid fa-atom"></i></div>
+                    <div class="cube-face right"><i class="fa-solid fa-laptop-code"></i></div>
+                    <div class="cube-face left"><i class="fa-solid fa-headset"></i></div>
+                    <div class="cube-face top"><i class="fa-solid fa-vr-cardboard"></i></div>
+                    <div class="cube-face bottom"><i class="fa-solid fa-gamepad"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE PROMOCIONES Y DESCUENTOS -->
+    <section class="contenedor" id="promociones-section">
+        <div class="section-header">
+            <span class="hero-tag"><i class="fa-solid fa-fire"></i> OFERTAS ESPECIALES</span>
+            <h2>Promociones y <span class="gradient-text">Descuentos</span></h2>
+            <p>Aprovecha rebajas directas en equipos seleccionados por tiempo limitado</p>
+        </div>
+        <div class="productos-grid" id="productosPromocionesGrid"></div>
+    </section>
+
+    <!-- SECCIÓN DE PRODUCTOS MÁS VENDIDOS -->
+    <section class="contenedor" id="mas-vendidos-section">
+        <div class="section-header">
+            <span class="hero-tag"><i class="fa-solid fa-crown"></i> TOP VENTAS</span>
+            <h2>Productos <span class="gradient-text">Más Vendidos</span></h2>
+            <p>Los favoritos de nuestros clientes en rendimiento, audio y gaming</p>
+        </div>
+        <div class="productos-grid" id="productosMasVendidosGrid"></div>
+    </section>
+
+    <section class="contenedor" id="categorias-section">
+        <div class="section-header">
+            <h2>Categorías Destacadas</h2>
+            <p>Selecciona tu área de interés cibernético</p>
+        </div>
+        <div class="categorias-grid">
+            <div class="categoria-card" onclick="window.location.href='productos.html?cat=computadoras'">
+                <div class="cat-icon-wrapper"><i class="fa-solid fa-laptop-code"></i></div>
+                <h3>Computadoras</h3>
+                <p>Estaciones de trabajo y laptops cuánticas de alta eficiencia.</p>
+                <span class="cat-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+            <div class="categoria-card" onclick="window.location.href='productos.html?cat=celulares'">
+                <div class="cat-icon-wrapper"><i class="fa-solid fa-mobile-screen-button"></i></div>
+                <h3>Celulares</h3>
+                <p>Smartphones de última generación con IA integrada.</p>
+                <span class="cat-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+            <div class="categoria-card" onclick="window.location.href='productos.html?cat=audio'">
+                <div class="cat-icon-wrapper"><i class="fa-solid fa-headphones-simple"></i></div>
+                <h3>Audio</h3>
+                <p>Cancelación de ruido holográfica y sonido inmersivo 3D.</p>
+                <span class="cat-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+            <div class="categoria-card" onclick="window.location.href='productos.html?cat=accesorios'">
+                <div class="cat-icon-wrapper"><i class="fa-solid fa-keyboard"></i></div>
+                <h3>Accesorios</h3>
+                <p>Periféricos ergonómicos con conectividad ultrarrápida.</p>
+                <span class="cat-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+            <div class="categoria-card" onclick="window.location.href='productos.html?cat=gaming'">
+                <div class="cat-icon-wrapper"><i class="fa-solid fa-gamepad"></i></div>
+                <h3>Gaming</h3>
+                <p>Equipamiento táctico e iluminación ARGB sintonizada.</p>
+                <span class="cat-arrow"><i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCTOS DESTACADOS EN PÁGINA PRINCIPAL -->
+    <section class="contenedor" id="destacados-section">
+        <div class="section-header">
+            <h2>Productos <span class="gradient-text">Destacados</span></h2>
+            <p>Selección recomendada de hardware y dispositivos más solicitados</p>
+        </div>
+        <div class="productos-grid" id="productosDestacadosGrid"></div>
+    </section>
+
+    <!-- BANNER DE SUSCRIPCIÓN CON BOTÓN FUNCIONAL A PLANES -->
+    <section class="contenedor">
+        <div class="banner-promo">
+            <div class="promo-text">
+                <span class="badge-promo">OFERTA LIMITADA</span>
+                <h2>Suscripción NEO</h2>
+                <p>Conoce nuestros planes Estándar, Medium y Premium con beneficios exclusivos, envío prioritario y soporte técnico.</p>
+            </div>
+            <button type="button" class="btn-futuristic white" onclick="abrirModalPlanes()">
+                <i class="fa-solid fa-crown"></i> Suscribirse
+            </button>
+        </div>
+    </section>
+
+    <footer class="footer-futuristic">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <div class="logo-text">NEO<span>TECH</span></div>
+                <p>Líderes en innovación tecnológica y comercio electrónico inteligente.</p>
+            </div>
+            <div class="footer-copy">
+                <p>&copy; 2026 NEO-TECH Virtual Store. Universidad de Panamá - Proyecto Académico.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL DE PLANES DE SUSCRIPCIÓN (ESTÁNDAR, MEDIUM, PREMIUM) -->
+    <div id="modalPlanes" class="admin-modal-overlay" style="display: none;">
+        <div class="admin-modal-box planes-modal-box">
+            <div class="admin-modal-header">
+                <h3><i class="fa-solid fa-crown"></i> Planes de Suscripción NEO-TECH</h3>
+                <button type="button" class="admin-close-btn" onclick="cerrarModalPlanes()">&times;</button>
+            </div>
+            <p class="planes-subtitulo">Elige el plan que mejor se adapte a tu ritmo digital:</p>
+
+            <div class="planes-grid">
+                <!-- PLAN ESTÁNDAR -->
+                <div class="plan-card">
+                    <span class="plan-badge estandar">ESTÁNDAR</span>
+                    <h4>Plan Estándar</h4>
+                    <div class="plan-precio">B/. 9.99 <span>/ mes</span></div>
+                    <ul class="plan-beneficios">
+                        <li><i class="fa-solid fa-check"></i> Acceso a promociones mensuales</li>
+                        <li><i class="fa-solid fa-check"></i> Envío estándar en compras seleccionadas</li>
+                        <li><i class="fa-solid fa-check"></i> Soporte por correo en horario laboral</li>
+                    </ul>
+                    <button type="button" class="btn-futuristic secondary block-btn" onclick="seleccionarPlan('Estándar', 9.99)">
+                        Elegir Estándar
+                    </button>
+                </div>
+
+                <!-- PLAN MEDIUM -->
+                <div class="plan-card plan-destacado">
+                    <span class="plan-badge medium">MEDIUM · POPULAR</span>
+                    <h4>Plan Medium</h4>
+                    <div class="plan-precio">B/. 19.99 <span>/ mes</span></div>
+                    <ul class="plan-beneficios">
+                        <li><i class="fa-solid fa-check"></i> Todo lo del Plan Estándar</li>
+                        <li><i class="fa-solid fa-check"></i> 5% de descuento extra en promociones</li>
+                        <li><i class="fa-solid fa-check"></i> Envío rápido y seguimiento prioritario</li>
+                    </ul>
+                    <button type="button" class="btn-futuristic primary block-btn" onclick="seleccionarPlan('Medium', 19.99)">
+                        Elegir Medium
+                    </button>
+                </div>
+
+                <!-- PLAN PREMIUM -->
+                <div class="plan-card">
+                    <span class="plan-badge premium">PREMIUM</span>
+                    <h4>Plan Premium</h4>
+                    <div class="plan-precio">B/. 34.99 <span>/ mes</span></div>
+                    <ul class="plan-beneficios">
+                        <li><i class="fa-solid fa-check"></i> Envío prioritario en 24 horas</li>
+                        <li><i class="fa-solid fa-check"></i> Garantía y soporte holográfico 24/7</li>
+                        <li><i class="fa-solid fa-check"></i> 10% de descuento en todo el catálogo</li>
+                    </ul>
+                    <button type="button" class="btn-futuristic primary block-btn" onclick="seleccionarPlan('Premium', 34.99)">
+                        Elegir Premium
+                    </button>
+                </div>
+            </div>
+
+            <div id="confirmacionPlanBox" class="plan-confirmacion" style="display: none;"></div>
+        </div>
+    </div>
+
+    <!-- MODAL DE ADMINISTRACIÓN -->
+    <div id="modalAdmin" class="admin-modal-overlay" style="display: none;">
+        <div class="admin-modal-box">
+            <div class="admin-modal-header">
+                <h3><i class="fa-solid fa-user-shield"></i> Panel de Administración</h3>
+                <button type="button" class="admin-close-btn" onclick="cerrarModalAdmin()">&times;</button>
+            </div>
+
+            <!-- PASO 1: LOGIN CON CONTRASEÑA -->
+            <div id="adminLoginBox" class="admin-login-box">
+                <p>Ingresa la contraseña de administrador para gestionar el catálogo.</p>
+                <input type="password" id="adminPasswordInput" placeholder="Contraseña de administrador" onkeydown="if(event.key==='Enter') validarPasswordAdmin()">
+                <p id="adminErrorMsg" class="admin-error-msg"></p>
+                <button type="button" class="btn-futuristic primary block-btn" onclick="validarPasswordAdmin()">
+                    <i class="fa-solid fa-unlock"></i> Ingresar
+                </button>
+            </div>
+
+            <!-- PASO 2: CRUD DE PRODUCTOS -->
+            <div id="adminPanelBox" style="display: none;">
+                <form id="formAdminProducto" class="admin-form" onsubmit="guardarProductoAdmin(event)">
+                    <h4 id="adminFormTitulo"><i class="fa-solid fa-plus-circle"></i> Agregar Nuevo Producto</h4>
+                    <input type="hidden" id="adminProdId">
+
+                    <div class="admin-form-grid">
+                        <div>
+                            <label for="adminProdNombre">Nombre del producto</label>
+                            <input type="text" id="adminProdNombre" required placeholder="Ej. Laptop Gamer Pro">
+                        </div>
+                        <div>
+                            <label for="adminProdPrecio">Precio (B/.)</label>
+                            <input type="number" id="adminProdPrecio" step="0.01" min="0" required placeholder="Ej. 899.00">
+                        </div>
+                        <div>
+                            <label for="adminProdCategoria">Categoría</label>
+                            <select id="adminProdCategoria" required>
+                                <option value="computadoras">Computadoras</option>
+                                <option value="celulares">Celulares</option>
+                                <option value="audio">Audio</option>
+                                <option value="accesorios">Accesorios</option>
+                                <option value="gaming">Gaming</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="adminProdImagen">Ruta o URL de imagen</label>
+                            <input type="text" id="adminProdImagen" required placeholder="imágenes/computadoras/Producto.jpg">
+                        </div>
+                        <div style="grid-column: 1 / -1;">
+                            <label for="adminProdDescripcion">Descripción corta</label>
+                            <input type="text" id="adminProdDescripcion" required placeholder="Ej. Equipo de alto rendimiento con almacenamiento SSD.">
+                        </div>
+                    </div>
+
+                    <div class="admin-form-actions">
+                        <button type="submit" class="btn-futuristic primary">
+                            <i class="fa-solid fa-floppy-disk"></i> Guardar Producto
+                        </button>
+                        <button type="button" class="btn-futuristic secondary" onclick="limpiarFormularioAdmin()">
+                            <i class="fa-solid fa-rotate-left"></i> Limpiar / Cancelar Edición
+                        </button>
+                    </div>
+                </form>
+
+                <div class="admin-lista-header">
+                    <h4>Productos en Catálogo (<span id="adminTotalProductos">0</span>)</h4>
+                    <button type="button" class="btn-danger" style="padding: 8px 14px; font-size: 12px;" onclick="restablecerProductosDefault()">
+                        <i class="fa-solid fa-arrows-rotate"></i> Restablecer Originales
+                    </button>
+                </div>
+
+                <div id="adminListaProductos" class="admin-lista-productos"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/funciones.js"></script>
+</body>
+</html>
